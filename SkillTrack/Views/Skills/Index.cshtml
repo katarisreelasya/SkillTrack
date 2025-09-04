@@ -1,0 +1,29 @@
+﻿@model IEnumerable<SkillTrackPro.Models.Skill>
+
+<h1>Skills</h1>
+<a asp-action="Create" class="btn btn-primary">Add Skill</a>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Level</th>
+            <th>Progress</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var skill in Model)
+        {
+            <tr>
+                <td>@skill.Name</td>
+                <td>@skill.Level</td>
+                <td>@skill.Progress %</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@skill.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@skill.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
