@@ -1,0 +1,41 @@
+﻿@model IEnumerable<SkillTrackPro.Models.Note>
+@{
+    ViewData["Title"] = "Notes";
+}
+
+<h2>Notes</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Add Note</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Reference Link</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var note in Model)
+        {
+            <tr>
+                <td>@note.Title</td>
+                <td>@note.Content</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(note.ReferenceLink))
+                    {
+                        <a href="@note.ReferenceLink" target="_blank">Link</a>
+                    }
+                </td>
+                <td>@note.CreatedAt.ToString("g")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@note.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@note.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

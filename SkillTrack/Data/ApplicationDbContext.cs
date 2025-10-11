@@ -12,6 +12,10 @@ namespace SkillTrackPro.Data
         public DbSet<Skill> Skills { get; set; } = null!;
         public DbSet<ProgressLog> ProgressLogs { get; set; } = null!;
         public DbSet<Goal> Goals { get; set; } = null!;
+        public DbSet<TaskItems> TaskItems { get; set; }
+
+        public DbSet<Note> Notes { get; set; }
+        public DbSet<UserProfile> UserProfiles { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

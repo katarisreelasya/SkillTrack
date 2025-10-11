@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace SkillTrackPro.Controllers  // ⚡ fix namespace to match your project
+namespace SkillTrackPro.Controllers  
 {
     public class HomeController : Controller
     {

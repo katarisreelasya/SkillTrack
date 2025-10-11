@@ -1,0 +1,21 @@
+﻿@model SkillTrackPro.Models.Note
+@{
+    ViewData["Title"] = "Delete Note";
+}
+
+<h2>Delete Note</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete this note?
+</div>
+
+<div>
+    <strong>@Model.Title</strong> <br />
+    <em>@Model.Content</em>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

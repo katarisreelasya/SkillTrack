@@ -1,0 +1,36 @@
+﻿@model IEnumerable<SkillTrackPro.Models.UserProfile>
+@{
+    ViewData["Title"] = "User Profiles";
+}
+
+<h2>User Profiles</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Add Profile</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Bio</th>
+            <th>Joined At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var profile in Model)
+        {
+            <tr>
+                <td>@profile.FullName</td>
+                <td>@profile.Email</td>
+                <td>@profile.Bio</td>
+                <td>@profile.JoinedAt.ToString("d")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@profile.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@profile.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
